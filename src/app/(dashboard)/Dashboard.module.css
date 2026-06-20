@@ -1,0 +1,421 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  animation: fadeIn 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.headerTitle h1 {
+  font-size: 2.2rem;
+  margin-bottom: 0.25rem;
+}
+
+.headerTitle p {
+  font-size: 0.95rem;
+}
+
+/* KPI Grid */
+.kpiRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+
+.kpiHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.kpiLabel {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--cream-muted);
+}
+
+.kpiIconWrapper {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kpiIcon {
+  width: 18px;
+  height: 18px;
+}
+
+/* KPI Color themes */
+.blue { background: rgba(96, 165, 250, 0.15); color: #60A5FA; }
+.gold { background: var(--gold-glow); color: var(--gold-accent); }
+.orange { background: var(--warning-glow); color: var(--warning); }
+.green { background: rgba(74, 222, 128, 0.15); color: var(--success); }
+
+.kpiValue {
+  font-size: 1.9rem;
+  font-weight: 700;
+  font-family: var(--font-sans);
+  color: var(--cream-light);
+  margin-bottom: 0.5rem;
+}
+
+.slash {
+  color: var(--cream-dark);
+  font-weight: 300;
+  margin: 0 0.25rem;
+}
+
+.kpiSubtext {
+  font-size: 0.8rem;
+  color: var(--cream-dark);
+  font-weight: 500;
+}
+
+.progressBarBg {
+  width: 100%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  margin-top: 0.75rem;
+}
+
+.progressBarFill {
+  height: 100%;
+  background: var(--gold-accent);
+  border-radius: var(--radius-sm);
+}
+
+/* Deadlines & Recent Bids Grid */
+.gridTwoCols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+@media (max-width: 1024px) {
+  .gridTwoCols {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+}
+
+.cardHeader h3 {
+  font-size: 1.25rem;
+  font-family: var(--font-serif);
+}
+
+.cardHeaderIcon {
+  color: var(--gold-accent);
+  width: 20px;
+  height: 20px;
+}
+
+.viewAll {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.viewAllIcon {
+  width: 14px;
+  height: 14px;
+}
+
+/* Deadlines List */
+.deadlineList, .recentList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.deadlineItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: var(--radius-md);
+  transition: var(--transition-fast);
+}
+
+.deadlineItem:hover {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(201, 168, 76, 0.1);
+}
+
+.deadlineInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.deadlineTitle {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--cream-light);
+}
+
+.deadlineClient {
+  font-size: 0.8rem;
+  color: var(--cream-muted);
+}
+
+.deadlineDateWrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.75rem;
+  background: var(--danger-glow);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  border-radius: var(--radius-sm);
+  color: var(--danger);
+}
+
+.dateIcon {
+  width: 14px;
+  height: 14px;
+}
+
+.dateText {
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/* Recent Bids */
+.recentItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.85rem 1.25rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: var(--radius-md);
+  transition: var(--transition-smooth);
+}
+
+.recentItem:hover {
+  background: rgba(201, 168, 76, 0.03);
+  border-color: rgba(201, 168, 76, 0.2);
+  transform: translateX(4px);
+}
+
+.recentInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.recentTitle {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--cream-light);
+}
+
+.recentMeta {
+  font-size: 0.8rem;
+  color: var(--cream-muted);
+}
+
+.recentStatusWrapper {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.recentProb {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--gold-accent);
+}
+
+.emptyText {
+  font-size: 0.9rem;
+  color: var(--cream-dark);
+  text-align: center;
+  padding: 2rem 0;
+}
+
+/* Kanban Board */
+.kanbanSection {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.kanbanHeader h3 {
+  font-size: 1.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.kanbanHeader p {
+  font-size: 0.9rem;
+  color: var(--cream-muted);
+}
+
+.kanbanBoard {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  min-height: 400px;
+}
+
+@media (max-width: 1024px) {
+  .kanbanBoard {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .kanbanBoard {
+    grid-template-columns: 1fr;
+  }
+}
+
+.kanbanCol {
+  background: rgba(13, 20, 37, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  border-radius: var(--radius-lg);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.colHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.colIndicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.colHeader h4 {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--cream-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-family: var(--font-sans);
+}
+
+.colCards {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  flex: 1;
+}
+
+.kanbanCard {
+  background: rgba(19, 26, 46, 0.8);
+  border: 1px solid rgba(201, 168, 76, 0.1);
+  border-radius: var(--radius-md);
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  transition: var(--transition-smooth);
+}
+
+.kanbanCard:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold-accent);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.cardTitle {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--cream-light);
+  line-height: 1.3;
+}
+
+.cardClient {
+  font-size: 0.75rem;
+  color: var(--cream-muted);
+}
+
+.cardFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+}
+
+.cardBudget {
+  color: var(--cream-dark);
+  font-weight: 500;
+}
+
+.cardProb {
+  color: var(--gold-accent);
+  font-weight: 600;
+}
+
+.emptyCard {
+  padding: 1.5rem;
+  background: rgba(255, 255, 255, 0.01);
+  border: 1px dashed rgba(255, 255, 255, 0.05);
+  border-radius: var(--radius-md);
+  color: var(--cream-dark);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+/* Loading state styles */
+.loadingContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 80vh;
+  gap: 1.5rem;
+}
+
+.spinner {
+  width: 48px;
+  height: 48px;
+  border: 3px solid rgba(201, 168, 76, 0.1);
+  border-radius: 50%;
+  border-top-color: var(--gold-accent);
+  animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loadingContainer p {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  color: var(--cream-muted);
+}
